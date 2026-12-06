@@ -3,7 +3,6 @@
     <div ref="hero" class="hero-header">
       <SectionTitle>お問い合わせ</SectionTitle>
     </div>
-    <MiniHeader :visible="true" />
     <ArticleContainer>
       <p>以下よりお問い合わせの種類を選び、フォームへのご記入をお願いいたします。</p>
       <p>「質問・連絡・その他」をお選びいただく場合、返信可能なメールアドレスをご用意ください。</p>
@@ -25,7 +24,6 @@ import { defineComponent } from 'vue'
 import AppFooter from '../components/layout/AppFooter.vue'
 import SectionTitle from '../components/typography/SectionTitle.vue'
 import ArticleContainer from '../components/base/ArticleContainer.vue'
-import MiniHeader from '../components/layout/MiniHeader.vue'
 import { useHead, useSeoMeta } from '@unhead/vue'
 
 const description = 'azooKeyに関するお問い合わせをお寄せください。'
@@ -55,8 +53,7 @@ export default defineComponent({
   components: {
     AppFooter,
     SectionTitle,
-    ArticleContainer,
-    MiniHeader
+    ArticleContainer
   },
 
   data() {
@@ -105,6 +102,6 @@ a {
 }
 /* Prevent MiniHeader from overlapping content */
 .hero-header {
-  margin-top: 80px; /* equal to MiniHeader height */
+  margin-top: var(--site-header-height);
 }
 </style>

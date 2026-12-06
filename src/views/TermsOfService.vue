@@ -3,7 +3,6 @@
     <div ref="hero" class="hero-header">
       <SectionTitle>利用規約</SectionTitle>
     </div>
-    <MiniHeader :visible="true" />
     <ArticleContainer>
       <h2>1.本規約について</h2>
       <h3>1.1.適用</h3>
@@ -80,7 +79,6 @@ import { defineComponent } from 'vue'
 
 import AppFooter from '../components/layout/AppFooter.vue'
 import SectionTitle from '../components/typography/SectionTitle.vue'
-import MiniHeader from '../components/layout/MiniHeader.vue'
 import ArticleContainer from '../components/base/ArticleContainer.vue'
 import { useHead, useSeoMeta } from '@unhead/vue'
 
@@ -110,8 +108,7 @@ export default defineComponent({
   components: {
     AppFooter,
     SectionTitle,
-    ArticleContainer,
-    MiniHeader
+    ArticleContainer
   }
 })
 </script>
@@ -135,6 +132,6 @@ a {
 }
 /* Prevent MiniHeader from overlapping content */
 .hero-header {
-  margin-top: 80px; /* equal to MiniHeader height */
+  margin-top: var(--site-header-height);
 }
 </style>

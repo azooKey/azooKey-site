@@ -1,11 +1,19 @@
 import type { RouteRecordRaw, RouterScrollBehavior } from 'vue-router'
 
-// Keep route paths and component mappings unchanged
 export const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'Main',
     component: () => import('../views/Main.vue')
+  },
+  {
+    path: '/iOS',
+    redirect: '/'
+  },
+  {
+    path: '/Zenzai',
+    name: 'Zenzai',
+    component: () => import('../views/Zenzai.vue')
   },
   {
     path: '/Contact',
@@ -44,4 +52,14 @@ export const routes: RouteRecordRaw[] = [
   }
 ]
 
-export const scrollBehavior: RouterScrollBehavior = () => ({ top: 0 })
+export const scrollBehavior: RouterScrollBehavior = (to, _from, savedPosition) => {
+  if (savedPosition) return savedPosition
+
+  const target = to.hash && document.getElementById(to.hash.slice(1))
+  if (target) {
+    target.scrollIntoView({ block: 'start' })
+    return false
+  }
+
+  return { top: 0 }
+}

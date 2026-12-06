@@ -1,361 +1,376 @@
 <template>
-  <div>
-    <HeroHeader ref="hero" class="hero-header">
-      <!-- App Icon and Typo -->
-      <div class="icon-container">
-        <img src="/static/assets/azooKeyLogo.png" class="icon" />
-      </div>
-      <div class="typo-container">
-        <img src="/static/assets/azooKeyTypo.png" class="typo" alt="azooKey" />
-      </div>
-      <h1>
-        <span class="text">自由自在な<wbr />キーボード<wbr />アプリ</span>
-      </h1>
-      <AppStoreLink></AppStoreLink>
-    </HeroHeader>
-    <MiniHeader :visible="miniVisible" />
-    <!-- Article Section with Introductions -->
-    <ArticleContainer>
-      <div class="intro-grid">
-        <div v-for="item in introductions" :key="item.header" class="intro-card">
-          <!-- Optional image -->
-          <h3>{{ item.header }}</h3>
-          <img
-            v-if="item.img"
-            :src="item.img"
-            class="intro-img"
-            :alt="item.header"
-            loading="lazy"
-          />
-          <p v-html="item.contents"></p>
+  <div class="product-page">
+    <main>
+      <section class="site-shell product-hero" aria-labelledby="ios-title">
+        <div>
+          <p class="product-label">azooKey for iPhone &amp; iPad</p>
+          <h1 id="ios-title">日本語入力を、<span>自分らしく。</span></h1>
+          <p class="product-lead">
+            文脈を読み取るかな漢字変換と、キー配列まで変えられるカスタマイズ。
+            毎日使うキーボードを、自分の手になじむかたちに。
+          </p>
+          <div class="product-actions">
+            <AppStoreLink />
+            <router-link :to="{ hash: '#features' }" class="product-link">
+              機能を見る <span aria-hidden="true">↓</span>
+            </router-link>
+          </div>
+          <p class="product-note">iOS・iPadOS 17.6以降に対応</p>
         </div>
-      </div>
-    </ArticleContainer>
 
-    <!-- Footer Component -->
-    <AppFooter></AppFooter>
+        <KeyboardPreview />
+      </section>
+
+      <ul class="site-shell product-facts">
+        <li><strong>高精度な変換</strong><span>Zenzaiを搭載</span></li>
+        <li><strong>オンデバイス</strong><span>入力内容は端末内に</span></li>
+        <li><strong>無料</strong><span>オープンソース</span></li>
+      </ul>
+
+      <section id="features" class="site-shell product-section" aria-labelledby="features-title">
+        <header class="product-section-header">
+          <h2 id="features-title" class="product-heading">文章も、キー配列も、自分らしく。</h2>
+        </header>
+
+        <article class="conversion-panel">
+          <div class="conversion-copy">
+            <h3>文脈を読み取る「Zenzai」</h3>
+            <p>
+              設定で「Zenzai」を有効にすると、文脈に合ったかな漢字変換の候補が表示されます。
+              入力したそばから変換するライブ変換と組み合わせれば、長い文章もスムーズに書けます。
+            </p>
+            <router-link to="/Zenzai" class="product-link">
+              Zenzaiについて <span aria-hidden="true">→</span>
+            </router-link>
+          </div>
+          <div class="conversion-example">
+            <span class="example-reading">きょうはいしゃにいく</span>
+            <span class="example-result">今日は歯医者に行く。</span>
+          </div>
+        </article>
+
+        <div class="customization-grid">
+          <article v-for="feature in customization" :key="feature.title" class="customization-card">
+            <div class="customization-image" :class="feature.theme">
+              <img :src="feature.image" :alt="feature.alt" loading="lazy" decoding="async" />
+            </div>
+            <div class="customization-copy">
+              <h3>{{ feature.title }}</h3>
+              <p>{{ feature.description }}</p>
+              <router-link v-if="feature.to" :to="feature.to" class="product-link">
+                配列の作り方と作例 <span aria-hidden="true">→</span>
+              </router-link>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="ios-details" aria-labelledby="details-title">
+        <div class="site-shell product-section">
+          <h2 id="details-title" class="product-heading">毎日の入力を快適に</h2>
+          <div class="details-grid">
+            <article v-for="feature in dailyFeatures" :key="feature.title">
+              <h3>{{ feature.title }}</h3>
+              <p>{{ feature.description }}</p>
+            </article>
+          </div>
+          <p class="privacy-note">
+            入力内容や個人情報は収集しません。
+            <router-link to="/PrivacyPolicy" class="product-link">プライバシーポリシー</router-link>
+          </p>
+        </div>
+      </section>
+
+      <section class="site-shell product-guide" aria-labelledby="ios-guide-title">
+        <h2 id="ios-guide-title" class="product-heading">iPhone・iPadではじめる</h2>
+        <ol>
+          <li>
+            <h3>ダウンロードする</h3>
+            <p>App StoreでazooKeyを入手します。</p>
+          </li>
+          <li>
+            <h3>キーボードを有効にする</h3>
+            <p>アプリを開き、画面の案内に沿って設定します。</p>
+          </li>
+          <li>
+            <h3>azooKeyに切り替える</h3>
+            <p>キーボードの地球儀マークを長押しして、azooKeyを選びます。</p>
+          </li>
+        </ol>
+        <div class="product-actions">
+          <AppStoreLink />
+          <router-link to="/QA" class="product-link"
+            >よくある質問 <span aria-hidden="true">→</span></router-link
+          >
+        </div>
+      </section>
+    </main>
+
+    <AppFooter />
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue'
-
+<script setup lang="ts">
+import { useHead, useSeoMeta } from '@unhead/vue'
 import AppFooter from '../components/layout/AppFooter.vue'
 import AppStoreLink from '../components/ui/AppStoreLink.vue'
-import HeroHeader from '../components/layout/HeroHeader.vue'
-import ArticleContainer from '../components/base/ArticleContainer.vue'
-import MiniHeader from '../components/layout/MiniHeader.vue'
-import { useHead, useSeoMeta } from '@unhead/vue'
+import KeyboardPreview from '../components/ui/KeyboardPreview.vue'
+
+defineOptions({ name: 'IosLandingPage' })
 
 const title = 'azooKey - 自由自在なキーボードアプリ'
 const description =
-  'azooKeyは強力なカスタマイズ機能を搭載した日本語入力キーボードです。最先端の高精度変換システム「Zenzai」を搭載し、完全オフラインで動作します。ライブ変換、着せ替え、ユーザ辞書など、快適な入力のための機能もしっかりサポートしています。普段使う日本語タブをカスタマイズするカスタムキー機能とオリジナルの配列のキーボードを作るカスタムタブ機能でどこまでも自由にカスタマイズができます。'
+  'azooKeyはiPhone・iPad向けの日本語キーボードです。Zenzaiによるオンデバイスのかな漢字変換、ライブ変換、カスタムキーや着せ替えに対応しています。'
 const image = 'https://azookey.com/static/og-image.png'
 
-useHead({
-  title: 'azooKey - 自由自在なキーボードアプリ',
-  titleTemplate: ''
-})
-
+useHead({ title, titleTemplate: '%s' })
 useSeoMeta({
-  ogTitle: () => title,
-  twitterTitle: () => title,
-
-  description: () => description,
-  ogDescription: () => description,
-  twitterDescription: () => description,
-
-  ogImage: () => image,
-  twitterImage: () => image
+  ogTitle: title,
+  twitterTitle: title,
+  description,
+  ogDescription: description,
+  twitterDescription: description,
+  ogImage: image,
+  twitterImage: image
 })
 
-export default defineComponent({
-  // eslint-disable-next-line vue/multi-word-component-names, vue/no-reserved-component-names
-  name: 'Main',
+const customization = [
+  {
+    title: 'カスタムキー',
+    description: 'お気に入りの絵文字やよく使う記号を、いつものキーボードに登録できます。',
+    image: '/static/assets/custom_key_sample.jpeg',
+    alt: '「笑」や絵文字を追加したフリック配列',
+    theme: 'keys-theme'
+  },
+  {
+    title: 'カスタムタブ',
+    description: 'キーの位置や入力内容を自由に決めて、自分だけのキーボードを追加できます。',
+    image: '/static/assets/sample_custom_tab.jpeg',
+    alt: '言語の切り替えや顔文字を配置したカスタムタブ',
+    theme: 'tabs-theme',
+    to: '/CustomTabs'
+  },
+  {
+    title: '着せ替え',
+    description: '好きな写真を背景にしたり、キーの色を変えたりして、見た目も好みに合わせられます。',
+    image: '/static/assets/sample_custom_theme.jpeg',
+    alt: '青と紫の背景を設定したフリックキーボード',
+    theme: 'appearance-theme'
+  }
+]
 
-  components: {
-    AppFooter,
-    AppStoreLink,
-    HeroHeader,
-    ArticleContainer,
-    MiniHeader
+const dailyFeatures = [
+  {
+    title: 'ユーザ辞書と辞書の拡張',
+    description:
+      '固有名詞や略語、日付などを登録できます。端末のユーザ辞書と連携でき、専門用語の辞書も追加できます。'
   },
-
-  data() {
-    return {
-      isScrolled: false,
-      miniVisible: false,
-      drawerOpen: false,
-      heroHeight: 0,
-      // phone: phone,
-      introductions: [
-        {
-          header: '最先端の変換システム「Zenzai」',
-          contents:
-            '最先端の変換システム「Zenzai」を搭載。設定で有効化すると高精度な変換を利用できます。完全オフラインで動作し、入力内容は外部に送信されません。ライブ変換と組み合わせて、より快適に文章入力が可能です。'
-        },
-        {
-          header: 'カスタムキー',
-          contents:
-            'azooKeyはカスタムキー機能を搭載する全く新しいキーボードです。お気に入りの絵文字や毎日使う記号を登録して、入力をもっと楽しくしましょう！',
-            img: '/static/assets/custom_key_sample.jpeg'
-        },
-        {
-          header: '「ライブ変換」機能を搭載',
-          contents:
-            'macOSで人気の「ライブ変換」がiOSでも使えます。打った側から自動で変換してくれるので、快適に文章を書くことができます！',
-          img: '/static/assets/sample_live_conversion.gif'
-        },
-        {
-          header: 'キーボードの着せ替え',
-          contents:
-            'azooKeyはキーボードの着せ替えに対応しています。簡単な設定でパートナーや推しの写真を背景に設定できます。あなただけの特別なキーボードを作りましょう！',
-          img: '/static/assets/sample_custom_theme.jpeg'
-        },
-        {
-          header: 'カスタムタブ',
-          contents: `カスタマイズできるのはキーだけではありません。azooKeyではオリジナルの配列のキーボードを作成し、日本語入力と一緒に簡単に使うことができます。日本語入力とキーボードの拡張性を両立するazooKeyだけの機能です！詳しくは <a href="/CustomTabs">「カスタムタブについて」</a> をご覧ください！`,
-          img: '/static/assets/sample_custom_tab.jpeg'
-        },
-        {
-          header: '候補の拡大表示',
-          contents:
-            'azooKeyは入力中に漢字を読みや文脈から予測し、ピッタリの候補を提示します。候補をタップすると拡大表示され、長い候補も迷わず選べます。'
-        },
-        {
-          header: '英語入力',
-          contents:
-            '日本語入力と英語入力の両方に対応。キーボード切り替えなしで英単語をスムーズに入力できます。'
-        },
-        {
-          header: 'ユーザ辞書',
-          contents:
-            'ユーザ辞書は、ユーザの入力頻度に応じて単語の学習や提案が行われるほか、日付の入力や独自の略語展開にも利用できます。'
-        },
-        {
-          header: 'ランチャー機能',
-          contents:
-            'クリップボード履歴の貼り付け、よく使う文章の定型文挿入などをランチャーから素早く呼び出せます。'
-        },
-        {
-          header: '辞書の拡張',
-          contents:
-            '専門用語や固有名詞など、あなたにとって必要な語彙を追加して、より効率よく入力できます。'
-        },
-        {
-          header: 'ユーザ辞書',
-          contents:
-            '機能を搭載。固有名詞など好きな単語を登録できるほか、日付の入力やランダムな変換も設定可能です。端末のユーザ辞書とも連携します。',
-          img: '/static/assets/sample_user_dictionary.jpeg'
-        },
-        {
-          header: '操作も簡単',
-          contents:
-            'フリックしたりなぞったりしてカーソルを移動する機能を搭載しています。フリック入力なら削除キーをフリックして文頭まで一括で削除する機能もついています。',
-          img: '/static/assets/sample_cursor_move.gif'
-        },
-        {
-          header: 'フルアクセスに対応',
-          contents:
-            'キーの振動フィードバック、クリップボードの履歴機能、ペーストボタンなど、フルアクセスを有効にすることでより便利な機能を利用できます。もちろん、フルアクセスがオフでも全く問題なくご利用いただけます。',
-          img: '/static/assets/sample_full_access.jpeg'
-        },
-        {
-          header: '片手モード',
-          contents: `片手モードに対応しています。縦持ちと横持ち、ローマ字入力とフリック入力でそれぞれ設定できます。片手モードではキーボードの高さも設定できます。`,
-          img: '/static/assets/sample_one_hand_mode.jpeg'
-        },
-        {
-          header: '🔁 豊富な文字変換',
-          contents: `<ul>
-            <li>絵文字と顔文字の変換はそれぞれ自由にON/OFF可能です。</li>
-            <li>全角数字「１２３」や上付き文字・下付き文字の「¹²³₄₅₆」にも変換できます。数式や化学式も簡単に書けます。</li>
-            <li>半角カナ「ｱｲｳ」や濁点付き仮名「あ゙」も変換できます。</li>
-          </ul>`
-        },
-        {
-          header: '🚀 使い方',
-          contents: `<p>1. azooKeyを<a href="https://apps.apple.com/us/app/azookey/id1542709230">ダウンロード</a></p>
-                    <p>2. アプリを開くと表示される手順に従ってazooKeyを有効化・お好みの設定に変更</p>
-                     <p>3. キーボードを開いたら地球儀マークを長押ししてazooKeyを選択</p>
-        `
-        },
-        {
-          header: '✅ 最新のOSに対応',
-          contents:
-            'azooKeyはiOS 17.6以上に対応しています。iOS 26もサポートしています。最新のOSでの利用を常に推奨します。'
-        },
-        {
-          header: '🆓 価格',
-          contents:
-            'アプリ本体・キーボードの利用・ともに無料です。現在課金が必要な機能は一切提供していません。'
-        },
-        {
-          header: '🔒 個人情報について',
-          contents:
-            'azooKeyはユーザが入力した内容やその他の個人情報を一切収集しません。フルアクセスは一部機能を実現するためにのみ利用され、ユーザの許可なく外部に情報を送信することは絶対にありません。詳しくは<a href="/PrivacyPolicy">プライバシーポリシー</a>をお読みください。'
-        },
-        {
-          header: 'ℹ️ このアプリについて',
-          contents:
-            'azooKeyはオープンソースソフトウェアとして開発されており、誰でもソースコードを閲覧し、利用し、配布することができます。<a href="https://github.com/azooKey/azooKey">GitHub</a>で公開しています。'
-        }
-      ]
-    }
+  {
+    title: '英語入力と文字変換',
+    description:
+      '日本語キーボードのまま英単語を入力できます。絵文字、顔文字、上付き・下付き文字、半角カナへの変換にも対応します。'
   },
-
-  methods: {
-    handleScroll() {
-      const y =
-        window.pageYOffset ||
-        document.documentElement.scrollTop ||
-        document.body.scrollTop ||
-        0
-      const heroH = this.heroHeight || 38  // fallback if 0
-      const showAt = heroH                  // show mini when past hero bottom
-      const hideAt = heroH * 0.5            // hide when back above half
-      if (!this.miniVisible && y > showAt) this.miniVisible = true
-      else if (this.miniVisible && y < hideAt) this.miniVisible = false
-    }
+  {
+    title: 'カーソル操作',
+    description:
+      'フリックやスワイプでカーソルを移動できます。削除キーをフリックすると文頭までまとめて削除できます。'
   },
-  mounted() {
-    this.$nextTick(() => {
-      const raw = this.$refs.hero as any
-      // If ref points to a component instance, use its $el; otherwise raw is an HTMLElement
-      const el = raw?.$el ? (raw.$el as HTMLElement) : (raw as HTMLElement)
-      this.heroHeight = el?.offsetHeight ?? 0
-      window.addEventListener('scroll', this.handleScroll, { passive: true })
-    })
+  {
+    title: '片手モード',
+    description:
+      '縦持ち・横持ちや、ローマ字・フリックの配列ごとに片手モードを設定できます。キーボードの高さも調整できます。'
   },
-  beforeUnmount() {
-    window.removeEventListener('scroll', this.handleScroll)
+  {
+    title: '候補の拡大表示',
+    description: '変換候補を拡大して確認できます。長い候補も読みやすい表示で選べます。'
   },
-
-})
+  {
+    title: 'ランチャーとフルアクセス',
+    description:
+      '定型文をランチャーから呼び出せます。フルアクセスをオンにすると、クリップボードの履歴や振動フィードバックも使えます。'
+  }
+]
 </script>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
-
-:root {
-  --primary-color: #42b983;
-  --font-sans: 'Inter', 'Noto Sans JP', sans-serif;
-}
-
-body {
-  font-family: var(--font-sans);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  margin: 0;
-  color: #222;
-}
-
-.typo {
-  max-width: 500px;
-  min-width: 300px;
-  width: 44%;
-}
-
-.icon-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  overflow: visible;
-}
-
-.typo-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  margin-bottom: 32px;
-}
-
-.icon {
-  margin-top: 0;
-  margin-bottom: 20px;
-  max-width: 120px;
-  width: 15%;
-  border-radius: 12%;
-  position: relative;
-  z-index: 10;
-  box-shadow:
-    0 1.9px 2.5px rgba(0, 0, 0, 0.057),
-    0 5px 6.1px rgba(0, 0, 0, 0.076),
-    0 10.1px 11.4px rgba(0, 0, 0, 0.086),
-    0 19.2px 19.8px rgba(0, 0, 0, 0.092),
-    0 38.4px 34.8px rgba(0, 0, 0, 0.1);
-}
-
-h1 {
-  margin: 24px 0 16px;
-  font-weight: bold;
-  font-size: 3.5rem;
-}
-
-h3 {
-  margin-bottom: -5px;
-}
-
-.text {
-  display: inline-block;
-}
-
-ul {
-  text-align: left;
-  padding: 10px;
-}
-
-li {
-  margin: 0 10px;
-}
-
-a {
-  color: #42b983;
-}
-
-.intro-grid {
+<style scoped>
+.conversion-panel {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  margin: 32px 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 52px);
+  padding: clamp(24px, 4.5vw, 54px);
+  border-radius: 23px;
+  background: #382438;
+  color: #fff8fe;
 }
 
-.intro-card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.04),
-    0 6px 12px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.conversion-copy h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.55vw, 2rem);
+  letter-spacing: -0.045em;
+  line-height: 1.35;
 }
 
-.intro-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 4px 8px rgba(0, 0, 0, 0.06),
-    0 12px 20px rgba(0, 0, 0, 0.12);
+.conversion-copy p {
+  margin: 12px 0 0;
+  color: #eee0ec;
+  line-height: 1.8;
 }
 
-.hero-header {
-  position: relative !important;   /* cancel sticky/fixed */
-  top: auto !important;
+.conversion-copy .product-link {
+  margin-top: 14px;
+  color: #f5e3ef;
 }
 
-/* Optional image inside intro-card */
-.intro-img {
-  width: 100%;
+.conversion-copy .product-link:focus-visible {
+  outline-color: #f5e3ef;
+}
+
+.conversion-example {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: clamp(16px, 2vw, 27px);
+  border: 1px solid #6b4f6a;
+  border-radius: 14px;
+  background: #4b324b;
+}
+
+.example-reading {
+  color: #ead9e7;
+  font-size: 0.875rem;
+  letter-spacing: 0.07em;
+}
+
+.example-result {
+  padding: 0.22em 0.4em;
+  border-radius: 6px;
+  background: #f5e3ef;
+  color: #53213c;
+  font-size: clamp(1.1rem, 2.8vw, 2.1rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+}
+
+.customization-grid,
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.customization-grid {
+  margin-top: 20px;
+}
+
+.customization-card {
+  overflow: hidden;
+  border: 1px solid var(--site-line);
+  border-radius: 19px;
+  background: white;
+}
+
+.customization-image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.55;
+  padding: 8%;
+}
+
+.customization-image img {
+  display: block;
+  max-width: 100%;
+  width: auto;
   height: auto;
-  border-radius: 8px;
-  margin-top: 12px;
-  object-fit: cover;
+  max-height: clamp(100px, 13.4vw, 176px);
+  border-radius: 9px;
+  box-shadow: 0 7px 20px rgb(43 32 49 / 16%);
 }
 
-@media (min-width: 1120px) {
-  .intro-grid {
-    grid-template-columns: repeat(4, 1fr);
+.keys-theme {
+  background: #f3e5ec;
+}
+
+.tabs-theme {
+  background: #ede7f5;
+}
+
+.appearance-theme {
+  background: #e8edf8;
+}
+
+.customization-copy {
+  padding: 20px clamp(16px, 2vw, 26px) 24px;
+}
+
+.customization-copy h3,
+.details-grid h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.customization-copy p,
+.details-grid p {
+  color: var(--site-muted);
+  margin: 7px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.customization-copy .product-link {
+  margin-top: 12px;
+}
+
+.ios-details {
+  margin-bottom: clamp(46px, 7vw, 96px);
+  border-block: 1px solid var(--site-line);
+  background: var(--site-paper);
+}
+
+.details-grid {
+  gap: 24px 28px;
+  margin-top: clamp(24px, 4vw, 38px);
+}
+
+.details-grid article {
+  border-top: 1px solid #daced5;
+  padding-top: 15px;
+}
+
+.privacy-note {
+  margin: 26px 0 0;
+  color: var(--site-muted);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 760px) {
+  .conversion-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .customization-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customization-image {
+    aspect-ratio: 2.15;
+  }
+
+  .customization-image img {
+    max-height: min(31vw, 150px);
+  }
+}
+
+@media (max-width: 430px) {
+  .details-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

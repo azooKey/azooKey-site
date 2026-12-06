@@ -4,7 +4,6 @@
       <img src="/static/assets/customtabs_header0.png" class="header_img" />
       <h1><span class="text">カスタム</span><span class="text">タブ</span></h1>
     </div>
-    <MiniHeader :visible="true" />
 
     <ArticleContainer>
       <h2>カスタムタブ機能について</h2>
@@ -58,7 +57,6 @@
 import { ref } from 'vue'
 import { useClipboard } from '@vueuse/core'
 import AppFooter from '../components/layout/AppFooter.vue'
-import MiniHeader from '../components/layout/MiniHeader.vue'
 import ArticleContainer from '../components/base/ArticleContainer.vue'
 import { useHead, useSeoMeta } from '@unhead/vue'
 
@@ -170,8 +168,6 @@ const copyToClipboard = async (link: string) => {
     alert('コピーに失敗しました。')
   }
 }
-// If using defineComponent for options API, register MiniHeader in components.
-// Not needed for <script setup>, but left as comment for clarity.
 </script>
 
 <style scoped>
@@ -247,6 +243,6 @@ blockquote {
 }
 /* Prevent MiniHeader from overlapping content */
 .hero-header {
-  margin-top: 80px; /* equal to MiniHeader height */
+  margin-top: var(--site-header-height);
 }
 </style>
