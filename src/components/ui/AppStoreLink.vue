@@ -1,32 +1,29 @@
 <template>
-  <a
-    href="https://apps.apple.com/us/app/azookey/id1542709230"
-    style="display: inline-block; overflow: hidden; border-radius: 13px; width: 250px; height: 83px"
-  >
+  <a :href="appStoreUrl" class="app-store-link">
     <img
       src="/static/assets/AppStore_badge_jp.svg"
-      class="appstoreicon"
-      alt="Download on the App Store"
+      alt="App Storeからダウンロード"
+      width="136"
+      height="50"
     />
   </a>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  name: 'AppStoreLink'
-})
+<script setup lang="ts">
+import { appStoreUrl } from '../../constants/navLinks'
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.appstoreicon {
-  border-radius: 13px;
-  width: 200px;
-  height: 64.4px;
-  background-size: contain;
-  position: relative;
+.app-store-link {
+  display: inline-flex;
+  border-radius: 8px;
+}
+
+.app-store-link:hover {
+  opacity: 0.84;
+}
+
+img {
+  display: block;
 }
 </style>
-

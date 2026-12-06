@@ -5,7 +5,6 @@
         <span class="text">オープン</span><span class="text">ソース</span>
       </SectionTitle>
     </div>
-    <MiniHeader :visible="true" />
 
     <ArticleContainer>
       <p>azooKeyや関連ソフトウェアをオープンソースで公開しています。</p>
@@ -127,7 +126,6 @@ import SectionTitle from '../components/typography/SectionTitle.vue'
 import { defineComponent } from 'vue'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import GitHubButton from 'vue-github-button'
-import MiniHeader from '../components/layout/MiniHeader.vue'
 
 const description =
   'iOS・iPadOS対応のキーボードアプリazooKeyはGitHubでオープンソースで開発・公開しています'
@@ -156,8 +154,7 @@ export default defineComponent({
     AppFooter,
     SectionTitle,
     ArticleContainer,
-    GitHubButton,
-    MiniHeader
+    GitHubButton
   }
 })
 </script>
@@ -220,6 +217,6 @@ h2 {
 }
 /* Prevent MiniHeader from overlapping content */
 .hero-header {
-  margin-top: 80px; /* equal to MiniHeader height */
+  margin-top: var(--site-header-height);
 }
 </style>

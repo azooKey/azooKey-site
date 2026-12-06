@@ -1,125 +1,179 @@
 <template>
-  <!-- v-show でまるごと表示制御 -->
-  <header class="mini-header" v-show="visible">
-    <router-link to="/" class="icon-link">
-      <img src="/static/assets/azooKeyLogo.png" class="icon" alt="azooKey" />
-    </router-link>
+  <header class="site-header">
+    <div class="site-shell header-inner">
+      <AppIcon />
 
-    <button class="hamburger" @click="drawerOpen = true">&#9776;</button>
+      <nav
+        class="platform-links"
+        :class="{ 'has-selection': selectedIndex >= 0 }"
+        :style="{
+          '--segment-count': sections.length,
+          '--selected-index': Math.max(selectedIndex, 0)
+        }"
+        aria-label="製品と技術"
+      >
+        <router-link v-for="section in sections" :key="section.name" :to="{ name: section.name }">
+          {{ section.label }}
+        </router-link>
+      </nav>
+
+      <nav class="header-links" aria-label="サポート">
+        <router-link to="/QA">Q&amp;A</router-link>
+        <a class="header-github" :href="githubUrl"> GitHub <span aria-hidden="true">↗</span> </a>
+      </nav>
+    </div>
   </header>
-
-  <transition name="drawer-fade">
-    <!-- visible && drawerOpen ならドロワー -->
-    <nav v-if="visible && drawerOpen" class="drawer">
-      <button class="drawer-close" @click="drawerOpen = false">×</button>
-
-      <a
-        href="https://github.com/azooKey/azooKey"
-        target="_blank" rel="noopener"
-        class="drawer-link"
-        @click="drawerOpen = false"
-      >azooKey on GitHub</a>
-
-      <router-link
-        v-for="link in links"
-        :key="link.name"
-        :to="link.destination"
-        class="drawer-link"
-        @click="drawerOpen = false"
-      >{{ link.name }}</router-link>
-    </nav>
-  </transition>
 </template>
-<script setup lang="ts">
-import { ref } from 'vue'
-import { navLinks as links } from '../../constants/navLinks'
 
-const { visible } = defineProps<{ visible: boolean }>()
-const drawerOpen = ref(false)
+<script setup lang="ts">
+import AppIcon from '../ui/AppIcon.vue'
+import { desktopRepository, iosRepository, zenzaiRepository } from '../../constants/navLinks'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+
+const sections = [
+  { name: 'Main', label: 'iOS', repository: iosRepository },
+  { name: 'Desktop', label: 'macOS', repository: desktopRepository },
+  { name: 'Zenzai', label: 'Zenzai', repository: zenzaiRepository }
+]
+
+const route = useRoute()
+const selectedIndex = computed(() => sections.findIndex((section) => section.name === route.name))
+const githubUrl = computed(() => sections[selectedIndex.value]?.repository ?? iosRepository)
 </script>
 
 <style scoped>
-.mini-header {
+.site-header {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 80px;
-  background-color: #eceff5;
+  inset: 0 0 auto;
+  z-index: 20;
+  background: rgba(252, 250, 249, 0.95);
+  border-bottom: 1px solid var(--site-line);
+  backdrop-filter: blur(18px);
+}
+
+.header-inner {
+  height: calc(var(--site-header-height) - 1px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: start;
+  gap: 16px;
+}
+
+.platform-links,
+.header-links {
   display: flex;
   align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  overflow: visible;
-  padding: 0 16px;
+  font-size: 0.875rem;
+  font-weight: 650;
 }
 
-/* アイコン中央寄せ */
-.icon-link {
-  display: flex;
+.platform-links {
+  --platform-inset: 4px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--segment-count), minmax(0, 1fr));
+  width: 210px;
+  padding: var(--platform-inset);
+  border: 1px solid var(--site-line);
+  border-radius: 100px;
+  background: var(--site-paper);
 }
 
-.icon {
-  width: 60px;
-  height: 60px;
-  margin-top: 16px;
-  object-fit: contain;
-  border-radius: 12px;
-  flex-shrink: 0;
-}
-
-/* ハンバーガーは右上に固定 */
-.hamburger {
-      display: block !important;
+.platform-links::before {
   position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 28px;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-
-/* Drawer */
-.drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 240px;
-  height: 100vh;
-  background: #faf8f8;
-  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.15);
-  padding: 24px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  z-index: 2000;
-}
-
-.drawer-close {
-  align-self: flex-end;
-  font-size: 24px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  margin-bottom: 8px;
-}
-
-.drawer-link {
-  text-align: left;
-  font-size: 1rem;
-  color: #635959;
-}
-
-/* Fade transition */
-.drawer-fade-enter-active,
-.drawer-fade-leave-active {
-  transition: opacity 0.25s ease;
-}
-.drawer-fade-enter-from,
-.drawer-fade-leave-to {
+  z-index: -1;
+  inset-block: var(--platform-inset);
+  inset-inline-start: var(--platform-inset);
+  width: calc((100% - 2 * var(--platform-inset)) / var(--segment-count));
+  border-radius: 100px;
+  background: var(--site-ink);
   opacity: 0;
+  transform: translateX(calc(100% * var(--selected-index)));
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 140ms ease;
+  content: '';
+}
+
+.platform-links.has-selection::before {
+  opacity: 1;
+}
+
+.header-links {
+  justify-self: end;
+  gap: clamp(16px, 3vw, 32px);
+  white-space: nowrap;
+}
+
+.platform-links a,
+.header-links a {
+  color: var(--site-muted);
+  text-decoration: none;
+}
+
+.platform-links a {
+  padding-block: 6px;
+  border-radius: 100px;
+  transition: color 140ms ease;
+}
+
+.platform-links a.router-link-exact-active {
+  color: white;
+}
+
+.platform-links a:not(.router-link-exact-active):hover,
+.header-links a:hover,
+.header-links a.router-link-exact-active {
+  color: var(--site-accent);
+}
+
+.header-github span {
+  margin-left: 0.15em;
+}
+
+@media (max-width: 560px) {
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 50px minmax(0, 1fr);
+    gap: 0 12px;
+    padding-bottom: 8px;
+  }
+
+  .platform-links {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+
+  .platform-links a,
+  .header-links a {
+    display: grid;
+    min-height: 44px;
+    place-items: center;
+  }
+
+  .header-links {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .header-links a {
+    min-width: 44px;
+  }
+
+  .header-links .header-github {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-links::before,
+  .platform-links a {
+    transition: none;
+  }
 }
 </style>
